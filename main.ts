@@ -54,6 +54,11 @@ function validateEntry(text: string): void {
   checkSingleLine(text);
   checkEdgeWhitespace(text);
   checkNotBlank(text);
+  // On-topic gate: the excuse must name being stuck or late, so a
+  // generic joke cannot pass the local checks.
+  if (!/stuck|late/i.test(text)) {
+    throw new Error("entry must read as an excuse for being late");
+  }
 }
 
 // --- Output helpers -------------------------------------------------
